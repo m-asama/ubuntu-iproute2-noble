@@ -1,3 +1,15 @@
+iproute2 (4.9.0-2.1) unstable; urgency=high
+
+  * Non-maintainer upload.
+  * Backport upstream commit 97a02cabef to fix segfault with iptables 1.6;
+    the xtables_globals structure needs to have its new member compat_rev
+    initialized. (Closes: #868059)
+  * Sync include/xtables.h from iptables to make sure the right offset is
+    used when accessing structure members defined in libxtables. One could
+    get “Extension does not know id …” otherwise. (See also: #868059)
+
+ -- Cyril Brulebois <cyril@debamax.com>  Wed, 22 Nov 2017 17:43:04 +0000
+
 iproute2 (4.9.0-2) unstable; urgency=medium
 
   * Let uscan verify signature of upstream tarball
