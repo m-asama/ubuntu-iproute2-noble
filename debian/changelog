@@ -1,3 +1,9 @@
+iproute2 (5.16.0-2) unstable; urgency=medium
+
+  * Drop manual /usr/lib/tc/m_ipt.so -> m_xt.so symlink (Closes: #1004059)
+
+ -- Luca Boccassi <bluca@debian.org>  Thu, 20 Jan 2022 10:29:38 +0000
+
 iproute2 (5.16.0-1) unstable; urgency=medium
 
   * Drop 0004-sync-iptables-header.patch, not necessary anymore
