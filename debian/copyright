@@ -6,6 +6,7 @@ Comment:
  http://devresources.linuxfoundation.org/dev/iproute2/download/
  http://developer.osdl.org/dev/iproute2
  ftp://ftp.inr.ac.ru/ip-routing/iproute2-2.4.7-now-ss010824.tar.gz
+Upstream-Contact: netdev@vger.kernel.org
 
 Files: *
 Copyright: 1996-2001 Alexey Kuznetsov <kuznet@ms2.inr.ac.ru>

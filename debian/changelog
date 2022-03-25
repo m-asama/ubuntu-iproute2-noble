@@ -1,3 +1,10 @@
+iproute2 (5.17.0-1) unstable; urgency=medium
+
+  * Fix Lintian warnings regarding d/u/metadata.
+  * Update upstream source from tag 'upstream/5.17.0'
+
+ -- Luca Boccassi <bluca@debian.org>  Fri, 25 Mar 2022 10:48:29 +0000
+
 iproute2 (5.16.0-2) unstable; urgency=medium
 
   * Drop manual /usr/lib/tc/m_ipt.so -> m_xt.so symlink (Closes: #1004059)
@@ -1587,7 +1594,7 @@ iproute (961225-2) unstable frozen; urgency=low
   * Added routing.txt from /usr/src/linux/Documentation/networking/routing.txt
   * Newer version of debmake.
 
- -- Tom Lees <tom@lpsg.demon.co.uk>  Mon, 17 Apr 1997 17:00:36 +0100
+ -- Tom Lees <tom@lpsg.demon.co.uk>  Thu, 17 Apr 1997 17:00:36 +0100
 
 iproute (961225-1) unstable; urgency=low
 
