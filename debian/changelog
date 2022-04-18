@@ -1,3 +1,15 @@
+iproute2 (5.17.0-2) unstable; urgency=medium
+
+  * d/rules: use execute_after instead of override
+  * Switch main branch to debian/sid
+  * Remove outdated README.source
+  * Move maintainership to Debian Kernel Team
+  * Drop unneeded Lintian override
+  * Override Lintian warning about missing upstream bug tracking metadata
+  * iproute2-doc: install examples
+
+ -- Luca Boccassi <bluca@debian.org>  Mon, 18 Apr 2022 22:10:16 +0200
+
 iproute2 (5.17.0-1) unstable; urgency=medium
 
   * Fix Lintian warnings regarding d/u/metadata.

@@ -1,2 +1,4 @@
 # Debian's business-critical value-add feature
 iproute2 source: patch-not-forwarded-upstream debian/patches/0001-Add-moo-feature.patch
+# Bug reporting happens on the LKML
+iproute2 source: upstream-metadata-missing-bug-tracking

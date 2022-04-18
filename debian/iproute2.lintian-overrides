@@ -1,5 +1,3 @@
-# False positives, eg: ip link -> ip-link
-iproute2: spare-manual-page
 # False positives
 iproute2: spelling-error-in-binary bin/ip iif if
 iproute2: spelling-error-in-binary sbin/tc iif if

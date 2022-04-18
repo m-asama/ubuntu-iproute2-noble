@@ -28,8 +28,7 @@ export NETNS_RUN_DIR=/run/netns
 %:
 	dh $@
 
-override_dh_clean:
-	dh_clean
+execute_after_dh_clean:
 	make distclean
 
 override_dh_shlibdeps:
