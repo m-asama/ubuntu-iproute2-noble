@@ -1,3 +1,11 @@
+iproute2 (5.18.0-1) unstable; urgency=medium
+
+  * Update upstream source from tag 'upstream/5.18.0'
+  * Bump Standards-Version to 4.6.1, no changes
+  * Update Lintian overrides for new version
+
+ -- Luca Boccassi <bluca@debian.org>  Wed, 08 Jun 2022 14:47:01 +0100
+
 iproute2 (5.17.0-2) unstable; urgency=medium
 
   * d/rules: use execute_after instead of override

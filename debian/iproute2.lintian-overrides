@@ -4,9 +4,9 @@ iproute2: spelling-error-in-binary sbin/tc iif if
 iproute2: spelling-error-in-copyright Taht That
 iproute2: typo-in-manual-page usr/share/man/man8/ip-mroute.8.gz line 14 iif if
 iproute2: typo-in-manual-page usr/share/man/man8/ip-mroute.8.gz line 41 iif if
-iproute2: typo-in-manual-page usr/share/man/man8/ip-route.8.gz line 1162 iif if
-iproute2: typo-in-manual-page usr/share/man/man8/ip-route.8.gz line 1208 iif if
-iproute2: typo-in-manual-page usr/share/man/man8/ip-route.8.gz line 1215 iif if
+iproute2: typo-in-manual-page usr/share/man/man8/ip-route.8.gz line 1167 iif if
+iproute2: typo-in-manual-page usr/share/man/man8/ip-route.8.gz line 1213 iif if
+iproute2: typo-in-manual-page usr/share/man/man8/ip-route.8.gz line 1220 iif if
 iproute2: typo-in-manual-page usr/share/man/man8/ip-route.8.gz line 33 iif if
 iproute2: typo-in-manual-page usr/share/man/man8/ip-rule.8.gz line 219 iif if
 iproute2: typo-in-manual-page usr/share/man/man8/ip-rule.8.gz line 41 iif if
