@@ -1,3 +1,11 @@
+iproute2 (5.19.0-1) unstable; urgency=medium
+
+  * Update upstream source from tag 'upstream/5.19.0'
+  * Refresh patch for 5.19
+  * Update Lintian overrides for new syntax
+
+ -- Luca Boccassi <bluca@debian.org>  Wed, 03 Aug 2022 13:26:05 +0100
+
 iproute2 (5.18.0-1) unstable; urgency=medium
 
   * Update upstream source from tag 'upstream/5.18.0'
