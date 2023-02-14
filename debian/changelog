@@ -1,3 +1,11 @@
+iproute2 (6.1.0-1ubuntu2) lunar; urgency=medium
+
+  * d/patches/0001-ip-fix-UB-in-strncpy-e.g.-truncated-ip-route-output.patch:
+    grab patch from upstream mailing list to fix undefined behaviour that
+    misbehaves with glibc 2.37.
+
+ -- Michael Hudson-Doyle <michael.hudson@ubuntu.com>  Tue, 14 Feb 2023 22:10:06 +1300
+
 iproute2 (6.1.0-1ubuntu1) lunar; urgency=low
 
   * Merge from Debian unstable. Remaining changes:
