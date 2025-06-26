@@ -1,3 +1,10 @@
+iproute2 (6.1.0-1ubuntu6.1) noble; urgency=medium
+
+  * Expose IFLA_VXLAN_FAN_MAP version via sysctl/proc (LP: #2106115)
+    - d/p/1003-ubuntu-poc-fan-dynamic-map.patch
+
+ -- Stefan Bader <stefan.bader@canonical.com>  Thu, 26 Jun 2025 16:35:31 +0200
+
 iproute2 (6.1.0-1ubuntu6) noble; urgency=medium
 
   * No-change rebuild for CVE-2024-3094

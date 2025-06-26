@@ -2,3 +2,4 @@
 1000-ubuntu-poc-fan-driver.patch
 1001-ubuntu-poc-fan-driver-v3.patch
 1002-ubuntu-poc-fan-driver-vxlan.patch
+1003-ubuntu-poc-fan-dynamic-map.patch
