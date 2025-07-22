@@ -39,7 +39,7 @@ Index: iproute2-6.1.0/ip/iplink_vxlan.c
 +			}
 +		} else {
 +			map = IFLA_VXLAN_FAN_MAP;
-+			fprintf(stdout, "info: Using default fan map value (%d)\n", map);
++			fprintf(stderr, "info: Using default fan map value (%d)\n", map);
 +		}
 +	}
 +
