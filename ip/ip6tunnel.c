@@ -137,6 +137,9 @@ static void print_tunnel(const void *t)
 		print_null(PRINT_ANY, "ip6_tnl_f_allow_local_remote",
 			   " allow-localremote", NULL);
 
+	if (p->flags & IP6_TNL_F_GDP)
+		print_null(PRINT_ANY, "ip6_tnl_f_gdp", " gdp", NULL);
+
 	tnl_print_gre_flags(p->proto, p->i_flags, p->o_flags,
 			    p->i_key, p->o_key);
 
@@ -249,6 +252,8 @@ static int parse_args(int argc, char **argv, int cmd, struct ip6_tnl_parm2 *p)
 			p->flags |= IP6_TNL_F_ALLOW_LOCAL_REMOTE;
 		} else if (strcmp(*argv, "noallow-localremote") == 0) {
 			p->flags &= ~IP6_TNL_F_ALLOW_LOCAL_REMOTE;
+		} else if (strcmp(*argv, "gdp") == 0) {
+			p->flags |= IP6_TNL_F_GDP;
 		} else if (strcmp(*argv, "key") == 0) {
 			NEXT_ARG();
 			p->i_flags |= GRE_KEY;
