@@ -1,0 +1,80 @@
+From: Stefan Bader <stefan.bader@canonical.com>
+Date: Thu, 26 Jun 2025 16:30:14 +0200
+Subject: [PATCH] Dynamic IFLA_VXLAN_FAN_MAP assignment
+
+BugLink: https://bugs.launchpad.net/bugs/2106115
+
+Instead of using a static value for the FAN_MAP feature newer kernels allow to
+read this value from procfs. If this is available then use the dynamic value.
+Otherwise fall back to the constant.
+
+Based on an initial version from Paolo Pisati <paolo.pisati@canonical.com>.
+
+Signed-off-by: Stefan Bader <stefan.bader@canonical.com>
+
+Index: iproute2-6.1.0/ip/iplink_vxlan.c
+===================================================================
+--- iproute2-6.1.0.orig/ip/iplink_vxlan.c
++++ iproute2-6.1.0/ip/iplink_vxlan.c
+@@ -26,6 +26,32 @@
+ 
+ #define VXLAN_ATTRSET(attrs, type) (((attrs) & (1L << (type))) != 0)
+ 
++static int ifla_vxlan_fan_map(void) {
++	static int map = -1;
++	static char fan_file[] = "/proc/sys/net/fan/IFLA_VXLAN_FAN_MAP";
++
++	if (map < 0) {
++		FILE *fp;
++		int ret;
++
++		fp = fopen(fan_file, "r");
++		if (fp) {
++			ret = fscanf(fp, "%d", &map);
++			fclose(fp);
++			if (ret != 1) {
++				map = IFLA_VXLAN_FAN_MAP;
++				fprintf(stderr, "error: unable to parse %s\n", fan_file);
++				fprintf(stderr, "       falling back to default (%d)\n", map);
++			}
++		} else {
++			map = IFLA_VXLAN_FAN_MAP;
++			fprintf(stderr, "info: Using default fan map value (%d)\n", map);
++		}
++	}
++
++	return map;
++}
++
+ static void print_explain(FILE *f)
+ {
+ 	fprintf(f,
+@@ -85,7 +111,7 @@ static int fan_parse_map(int *argcp, cha
+ 	char **argv = *argvp;
+ 	int argc = *argcp;
+ 
+-	nest = addattr_nest(n, 1024, IFLA_VXLAN_FAN_MAP);
++	nest = addattr_nest(n, 1024, ifla_vxlan_fan_map());
+ 	while (argc > 0) {
+ 		char *colon = strchr(*argv, ':');
+ 
+@@ -384,7 +410,7 @@ static int vxlan_parse_opt(struct link_u
+ 				     *argv, *argv);
+ 			addattr8(n, 1024, IFLA_VXLAN_VNIFILTER, 0);
+ 		} else if (!matches(*argv, "fan-map")) {
+-			check_duparg(&attrs, IFLA_VXLAN_FAN_MAP, *argv, *argv);
++			check_duparg(&attrs, ifla_vxlan_fan_map(), *argv, *argv);
+ 			NEXT_ARG();
+ 			if (fan_parse_map(&argc, &argv, n))
+ 				invarg("invalid fan-map", *argv);
+@@ -552,8 +578,8 @@ static void vxlan_print_opt(struct link_
+ 		}
+ 	}
+ 
+-	if (tb[IFLA_VXLAN_FAN_MAP])
+-		fan_print_map(f, tb[IFLA_VXLAN_FAN_MAP]);
++	if (tb[ifla_vxlan_fan_map()])
++		fan_print_map(f, tb[ifla_vxlan_fan_map()]);
+ 
+ 	if (tb[IFLA_VXLAN_LOCAL]) {
+ 		__be32 addr = rta_getattr_u32(tb[IFLA_VXLAN_LOCAL]);
